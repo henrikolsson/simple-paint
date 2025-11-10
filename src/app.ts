@@ -15,6 +15,8 @@ const lockToggle = document.getElementById("lockToggle") as HTMLButtonElement | 
 const clearButton = document.getElementById("clearButton") as HTMLButtonElement | null;
 const undoButton = document.getElementById("undoButton") as HTMLButtonElement | null;
 const redoButton = document.getElementById("redoButton") as HTMLButtonElement | null;
+const speedSlider = document.getElementById("speedControl") as HTMLInputElement | null;
+const speedValue = document.getElementById("speedValue") as HTMLOutputElement | null;
 const cursorIndicator = document.getElementById("cursorIndicator") as HTMLDivElement | null;
 const helperText = document.getElementById("helperText");
 const savedPaintingsGrid = document.getElementById("savedPaintings");
@@ -35,6 +37,7 @@ const state = {
   lastPoint: { x: 0, y: 0 } as Point,
   virtualPoint: { x: 0, y: 0 } as Point,
   currentPaintingId: null as string | null,
+  pointerSpeed: speedSlider ? parseFloat(speedSlider.value) || 1 : 1,
 };
 
 const history = {
@@ -58,6 +61,7 @@ setupDrawing();
 setupPointerLock();
 setupHistoryControls();
 setupGallery();
+setupSpeedControl();
 
 function setupCanvas() {
   fitCanvasToStage(false);
@@ -354,9 +358,10 @@ function handleLockedPointerMove(event: PointerEvent) {
   }
   const movementX = event.movementX ?? 0;
   const movementY = event.movementY ?? 0;
+  const speed = state.pointerSpeed || 1;
   const nextViewportPoint = clampPointToViewport({
-    x: state.virtualPoint.x + movementX,
-    y: state.virtualPoint.y + movementY,
+    x: state.virtualPoint.x + movementX * speed,
+    y: state.virtualPoint.y + movementY * speed,
   });
 
   state.virtualPoint = nextViewportPoint;
@@ -469,6 +474,25 @@ function setupHistoryControls() {
   clearButton?.addEventListener("click", clearCanvas);
   document.addEventListener("keydown", handleHistoryShortcuts);
   updateHistoryButtons();
+}
+
+function setupSpeedControl() {
+  if (!speedSlider) {
+    return;
+  }
+  const applyValue = (value: number) => {
+    const clamped = Number.isFinite(value) ? value : 1;
+    state.pointerSpeed = clamped;
+    if (speedValue) {
+      speedValue.value = `${clamped.toFixed(1)}×`;
+      speedValue.textContent = `${clamped.toFixed(1)}×`;
+    }
+  };
+  applyValue(parseFloat(speedSlider.value) || 1);
+  speedSlider.addEventListener("input", (event) => {
+    const nextValue = parseFloat((event.target as HTMLInputElement).value);
+    applyValue(nextValue || 1);
+  });
 }
 
 function captureSnapshot(): ImageData | null {

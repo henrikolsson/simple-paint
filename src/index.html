@@ -28,6 +28,14 @@
           <button class="color-swatch" data-color="#ff6bdc" style="--swatch:#ff6bdc" aria-label="Cotton Candy"></button>
         </div>
 
+        <label class="speed-control" for="speedControl">
+          <span>Cursor speed</span>
+          <div class="speed-control__row">
+            <input type="range" id="speedControl" min="0.5" max="3" step="0.1" value="1.5" aria-label="Cursor speed multiplier">
+            <output id="speedValue" for="speedControl">1.5×</output>
+          </div>
+        </label>
+
         <div class="history-controls" role="group" aria-label="Undo and redo">
           <button id="undoButton" class="action-button action-button--subtle" type="button">
             Undo
