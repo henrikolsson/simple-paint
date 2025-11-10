@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Simple Paint</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="workspace" aria-label="Simple Paint workspace">
+      <section class="toolbar" aria-label="Paint controls">
+        <div class="toolbar__header">
+          <h1>Simple Paint</h1>
+        </div>
+        <div class="swatch-grid">
+          <button class="color-swatch" data-color="#ff6b6b" style="--swatch:#ff6b6b" aria-label="Strawberry"></button>
+          <button class="color-swatch" data-color="#ffd93d" style="--swatch:#ffd93d" aria-label="Sunshine"></button>
+          <button class="color-swatch" data-color="#6c5ce7" style="--swatch:#6c5ce7" aria-label="Grape"></button>
+          <button class="color-swatch" data-color="#1dd1a1" style="--swatch:#1dd1a1" aria-label="Mint"></button>
+          <button class="color-swatch" data-color="#2980b9" style="--swatch:#2980b9" aria-label="Sky"></button>
+          <button class="color-swatch" data-color="#ff9f43" style="--swatch:#ff9f43" aria-label="Peach"></button>
+          <button class="color-swatch" data-color="#c084fc" style="--swatch:#c084fc" aria-label="Lavender"></button>
+          <button class="color-swatch" data-color="#ff7eb9" style="--swatch:#ff7eb9" aria-label="Bubblegum"></button>
+          <button class="color-swatch" data-color="#00bcd4" style="--swatch:#00bcd4" aria-label="Ocean"></button>
+          <button class="color-swatch" data-color="#2ecc71" style="--swatch:#2ecc71" aria-label="Leaf"></button>
+          <button class="color-swatch" data-color="#ffdd00" style="--swatch:#ffdd00" aria-label="Lemon"></button>
+          <button class="color-swatch" data-color="#ff6bdc" style="--swatch:#ff6bdc" aria-label="Cotton Candy"></button>
+        </div>
+
+        <div class="history-controls" role="group" aria-label="Undo and redo">
+          <button id="undoButton" class="action-button action-button--subtle" type="button">
+            Undo
+          </button>
+          <button id="redoButton" class="action-button action-button--subtle" type="button">
+            Redo
+          </button>
+        </div>
+
+        <div class="utility-buttons">
+          <button id="clearButton" class="action-button action-button--danger" type="button">
+            Start fresh
+          </button>
+        </div>
+
+        <button id="lockToggle" class="action-button" type="button">
+          Keep the cursor inside
+        </button>
+        <p class="hint">
+          Press Esc to let the cursor go.
+        </p>
+      </section>
+
+      <section class="canvas-area" aria-label="Drawing area">
+        <div class="canvas-stage">
+          <canvas id="paintCanvas"></canvas>
+          <div id="cursorIndicator" class="cursor-indicator" aria-hidden="true"></div>
+        </div>
+        <div id="helperText" class="helper-text">
+          🎨 Click to start painting. Your cursor stays on this page!
+        </div>
+
+        <section class="saved-gallery" aria-label="Saved paintings">
+          <div class="saved-gallery__header">
+            <h2>Recent paintings</h2>
+            <p>Tap a card to reopen it.</p>
+          </div>
+          <div id="savedPaintings" class="saved-gallery__list">
+            <p class="saved-gallery__empty">No paintings saved yet.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.ts" type="module"></script>
+  </body>
+</html>
